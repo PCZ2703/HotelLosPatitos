@@ -1,0 +1,71 @@
+﻿@model HotelLosPatitos.ViewModels.HomeResumenViewModel
+@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="hero-panel p-4 p-lg-5 mb-4 d-flex flex-column flex-lg-row align-items-center gap-4">
+    <div class="flex-grow-1">
+        <h1 class="display-6 fw-bold">Hotel Los Patitos</h1>
+        <p class="lead mb-0">
+            Sistema de administración de habitaciones y reservaciones.
+        </p>
+    </div>
+    <div class="hero-illustration">
+        <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de estanque con patito">
+            <ellipse cx="110" cy="130" rx="100" ry="18" fill="rgba(242,193,78,0.18)" />
+            <path d="M10,120 Q55,108 110,120 T210,120" stroke="rgba(251,246,238,0.35)" stroke-width="3" fill="none" />
+            <path d="M10,135 Q55,123 110,135 T210,135" stroke="rgba(251,246,238,0.2)" stroke-width="3" fill="none" />
+            <g transform="translate(120,55)">
+                <ellipse cx="0" cy="48" rx="26" ry="20" fill="#FBF6EE" />
+                <circle cx="14" cy="18" r="16" fill="#FBF6EE" />
+                <circle cx="22" cy="13" r="3" fill="#1F3B36" />
+                <path d="M30,16 L42,19 L30,22 Z" fill="#C99A4A" />
+            </g>
+        </svg>
+    </div>
+</div>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-6">
+        <div class="stat-card">
+            <div class="stat-label">Habitaciones activas</div>
+            <div class="stat-value">@Model.HabitacionesActivas</div>
+        </div>
+    </div>
+    <div class="col-md-6">
+        <div class="stat-card">
+            <div class="stat-label">Reservaciones registradas</div>
+            <div class="stat-value">@Model.TotalReservaciones</div>
+        </div>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h2 class="h5">Habitaciones</h2>
+                <p class="text-muted">Administrar la lista de habitaciones del hotel.</p>
+                <a class="btn btn-primary" asp-controller="Habitaciones" asp-action="Index">Ir a Habitaciones</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h2 class="h5">Reservas</h2>
+                <p class="text-muted">Ver habitaciones disponibles y realizar una reserva.</p>
+                <a class="btn btn-primary" asp-controller="Reservas" asp-action="Index">Ir a Reservas</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm h-100">
+            <div class="card-body text-center">
+                <h2 class="h5">Reservas administrativas</h2>
+                <p class="text-muted">Consultar el histórico de reservas realizadas.</p>
+                <a class="btn btn-primary" asp-controller="ReservasAdministrativas" asp-action="Index">Ir al histórico</a>
+            </div>
+        </div>
+    </div>
+</div>

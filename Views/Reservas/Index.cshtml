@@ -1,0 +1,56 @@
+﻿@model List<HotelLosPatitos.ViewModels.HabitacionDisponibleViewModel>
+@{
+    ViewData["Title"] = "Reservas";
+}
+
+<div class="page-header">
+    <div>
+        <h1 class="h3">Habitaciones disponibles</h1>
+        <p class="mb-2">Seleccione una habitación para reservar.</p>
+        <span class="chip"><strong>@Model.Count</strong> disponibles</span>
+    </div>
+    <svg class="page-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="22" cy="32" r="12" fill="none" stroke="#FBF6EE" stroke-width="4" />
+        <rect x="32" y="29" width="26" height="6" rx="2" fill="#F2C14E" />
+        <rect x="50" y="35" width="5" height="8" fill="#F2C14E" />
+        <rect x="42" y="35" width="5" height="6" fill="#F2C14E" />
+    </svg>
+    <form asp-action="Buscar" method="get" class="d-flex gap-2">
+        <input type="number" name="idReservacion" class="form-control" placeholder="N° de reservación" required />
+        <button type="submit" class="btn btn-outline-light text-nowrap">Buscar reserva</button>
+    </form>
+</div>
+
+<div class="table-card p-3">
+    <table class="table table-hover align-middle mb-0">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Huéspedes</th>
+                <th>Camas</th>
+                <th>Baños</th>
+                <th>Ubicación</th>
+                <th>Costo por noche</th>
+                <th>Tipo</th>
+                <th class="text-end">Acciones</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.NombreDeHabitacion</td>
+                    <td>@item.CantidadDeHuespedesPermitidos</td>
+                    <td>@item.CantidadDeCamas</td>
+                    <td>@item.CantidadDeBanos</td>
+                    <td>@item.Ubicacion</td>
+                    <td>@item.CostoDeReserva.ToString("C2")</td>
+                    <td>@item.TipoDeHabitacionTexto</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-primary" asp-action="Reservar" asp-route-id="@item.Id">Reservar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

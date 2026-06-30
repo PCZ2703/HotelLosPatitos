@@ -1,0 +1,78 @@
+﻿@model HotelLosPatitos.ViewModels.ReservaFormViewModel
+@{
+    ViewData["Title"] = "Reservar habitación";
+}
+
+<h1 class="h3 mb-3">Reservar habitación</h1>
+
+<div class="table-card p-4">
+    <div class="alert alert-info mb-4">
+        <strong>@Model.CodigoDeHabitacion - @Model.NombreDeHabitacion</strong><br />
+        Costo por noche: @Model.CostoDeReserva.ToString("C2") |
+        Costo de limpieza: @Model.CostoDeLimpieza.ToString("C2")
+    </div>
+
+    <form asp-action="Reservar" method="post">
+        <input type="hidden" asp-for="IdHabitacion" />
+        <input type="hidden" asp-for="CodigoDeHabitacion" />
+        <input type="hidden" asp-for="NombreDeHabitacion" />
+        <input type="hidden" asp-for="CostoDeReserva" />
+        <input type="hidden" asp-for="CostoDeLimpieza" />
+
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label asp-for="NombreDeLaPersona" class="form-label"></label>
+                <input asp-for="NombreDeLaPersona" class="form-control" />
+                <span asp-validation-for="NombreDeLaPersona" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Identificacion" class="form-label"></label>
+                <input asp-for="Identificacion" class="form-control" />
+                <span asp-validation-for="Identificacion" class="text-danger"></span>
+            </div>
+            <div class="col-md-3">
+                <label asp-for="Telefono" class="form-label"></label>
+                <input asp-for="Telefono" class="form-control" />
+                <span asp-validation-for="Telefono" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-4">
+                <label asp-for="Correo" class="form-label"></label>
+                <input asp-for="Correo" class="form-control" />
+                <span asp-validation-for="Correo" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="FechaNacimiento" class="form-label"></label>
+                <input asp-for="FechaNacimiento" class="form-control" type="date" />
+                <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+            </div>
+            <div class="col-md-4">
+                <label asp-for="Direccion" class="form-label"></label>
+                <input asp-for="Direccion" class="form-control" />
+                <span asp-validation-for="Direccion" class="text-danger"></span>
+            </div>
+
+            <div class="col-md-6">
+                <label asp-for="FechaInicioReserva" class="form-label"></label>
+                <input asp-for="FechaInicioReserva" class="form-control" type="date" />
+                <span asp-validation-for="FechaInicioReserva" class="text-danger"></span>
+            </div>
+            <div class="col-md-6">
+                <label asp-for="FechaFinReserva" class="form-label"></label>
+                <input asp-for="FechaFinReserva" class="form-control" type="date" />
+                <span asp-validation-for="FechaFinReserva" class="text-danger"></span>
+            </div>
+        </div>
+
+        <div class="mt-4 d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Confirmar reserva</button>
+            <a asp-action="Index" class="btn btn-outline-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

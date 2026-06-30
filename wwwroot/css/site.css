@@ -1,0 +1,310 @@
+:root {
+    --color-forest: #1F3B36;
+    --color-forest-dark: #16322D;
+    --color-cream: #FBF6EE;
+    --color-gold: #C99A4A;
+    --color-gold-dark: #B3863C;
+    --color-terracotta: #D97757;
+    --color-ink: #262321;
+    --color-duck: #F2C14E;
+}
+
+html {
+    font-size: 14px;
+    position: relative;
+    min-height: 100%;
+}
+
+@media (min-width: 768px) {
+    html {
+        font-size: 16px;
+    }
+}
+
+body {
+    margin-bottom: 0;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+h1, h2, h3, h4, .display-6 {
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--color-forest);
+    letter-spacing: -0.01em;
+}
+
+
+.hotel-navbar {
+    background: var(--color-forest);
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+    .hotel-navbar .navbar-brand {
+        font-family: "Fraunces", Georgia, serif;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--color-cream);
+    }
+
+        .hotel-navbar .navbar-brand span {
+            color: var(--color-duck);
+        }
+
+    .hotel-navbar .nav-link {
+        color: rgba(251, 246, 238, 0.8);
+        font-weight: 500;
+    }
+
+        .hotel-navbar .nav-link:hover,
+        .hotel-navbar .nav-link.active {
+            color: var(--color-duck);
+        }
+
+.header-wave {
+    line-height: 0;
+    margin-bottom: 2rem;
+}
+
+    .header-wave svg {
+        width: 100%;
+        height: 36px;
+        display: block;
+    }
+
+    .header-wave path {
+        fill: var(--color-forest);
+    }
+
+
+.btn-primary {
+    background-color: var(--color-gold);
+    border-color: var(--color-gold);
+    color: var(--color-ink);
+    font-weight: 600;
+}
+
+    .btn-primary:hover,
+    .btn-primary:focus,
+    .btn-primary:active {
+        background-color: var(--color-gold-dark) !important;
+        border-color: var(--color-gold-dark) !important;
+        color: var(--color-ink) !important;
+    }
+
+.btn-outline-primary {
+    color: var(--color-forest);
+    border-color: var(--color-forest);
+}
+
+    .btn-outline-primary:hover {
+        background-color: var(--color-forest);
+        border-color: var(--color-forest);
+        color: var(--color-cream);
+    }
+
+.btn-outline-secondary {
+    color: var(--color-ink);
+    border-color: #d8cdb8;
+}
+
+    .btn-outline-secondary:hover {
+        background-color: var(--color-ink);
+        border-color: var(--color-ink);
+        color: var(--color-cream);
+    }
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-select:focus,
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.15rem var(--color-cream), 0 0 0 0.3rem rgba(201, 154, 74, 0.45);
+}
+
+
+.hero-panel {
+    background: linear-gradient(135deg, var(--color-forest) 0%, var(--color-forest-dark) 100%);
+    color: var(--color-cream);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 40px rgba(31, 59, 54, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+    .hero-panel h1 {
+        color: var(--color-cream);
+    }
+
+    .hero-panel::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        bottom: -40px;
+        width: 160px;
+        height: 160px;
+        border-radius: 50%;
+        background: rgba(242, 193, 78, 0.15);
+    }
+
+.table-card,
+.form-card {
+    background: white;
+    border-radius: 1rem;
+    border: 1px solid #ede3d0;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, 0.06);
+}
+
+.card {
+    border: 1px solid #ede3d0;
+    border-radius: 1rem;
+}
+
+    .card:hover {
+        box-shadow: 0 10px 25px rgba(31, 59, 54, 0.1);
+        transition: box-shadow 0.2s ease;
+    }
+
+
+.table thead th {
+    font-family: "Fraunces", Georgia, serif;
+    font-weight: 600;
+    color: var(--color-forest);
+    border-bottom: 2px solid var(--color-gold);
+    background: transparent;
+}
+
+.table-hover tbody tr:hover {
+    background-color: rgba(201, 154, 74, 0.08);
+}
+
+.badge.bg-success {
+    background-color: var(--color-forest) !important;
+}
+
+.badge.bg-secondary {
+    background-color: #a89c84 !important;
+}
+
+.alert-success {
+    background-color: rgba(31, 59, 54, 0.08);
+    border-color: var(--color-forest);
+    color: var(--color-forest-dark);
+}
+
+.alert-warning,
+.alert-info {
+    background-color: rgba(217, 119, 87, 0.1);
+    border-color: var(--color-terracotta);
+    color: #8a4327;
+}
+
+
+.hotel-footer {
+    background: var(--color-forest);
+    color: rgba(251, 246, 238, 0.7);
+    padding: 1.25rem 0;
+    margin-top: 3rem;
+    font-size: 0.9rem;
+}
+
+
+.stat-card {
+    background: white;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    border: 1px solid #ede3d0;
+    box-shadow: 0 10px 30px rgba(31, 41, 55, 0.06);
+    height: 100%;
+}
+
+.stat-label {
+    color: #8a7f68;
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+.stat-value {
+    font-family: "Fraunces", Georgia, serif;
+    color: var(--color-forest);
+    font-size: 2.5rem;
+    font-weight: 700;
+}
+
+
+.hero-illustration {
+    flex-shrink: 0;
+    width: 200px;
+}
+
+    .hero-illustration svg {
+        width: 100%;
+        height: auto;
+    }
+
+@media (max-width: 991px) {
+    .hero-illustration {
+        width: 160px;
+    }
+}
+
+.page-header {
+    background: linear-gradient(135deg, var(--color-forest) 0%, var(--color-forest-dark) 100%);
+    color: var(--color-cream);
+    border-radius: 1.25rem;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 20px 40px rgba(31, 59, 54, 0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-bottom: 1.75rem;
+}
+
+    .page-header h1 {
+        color: var(--color-cream);
+        margin-bottom: 0.25rem;
+    }
+
+    .page-header p {
+        color: rgba(251, 246, 238, 0.8);
+        margin-bottom: 0.75rem;
+    }
+
+    .page-header .chip {
+        display: inline-flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        background: rgba(251, 246, 238, 0.12);
+        border: 1px solid rgba(251, 246, 238, 0.25);
+        border-radius: 2rem;
+        padding: 0.35rem 0.9rem;
+        margin-right: 0.5rem;
+        font-size: 0.9rem;
+    }
+
+        .page-header .chip strong {
+            font-family: "Fraunces", Georgia, serif;
+            font-size: 1.1rem;
+            color: var(--color-duck);
+        }
+
+    .page-header .page-icon {
+        flex-shrink: 0;
+        width: 64px;
+        height: 64px;
+        opacity: 0.9;
+    }
+
+@media (max-width: 767px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+        .page-header .page-icon {
+            display: none;
+        }
+}
