@@ -15,8 +15,8 @@
         <rect x="50" y="35" width="5" height="8" fill="#F2C14E" />
         <rect x="42" y="35" width="5" height="6" fill="#F2C14E" />
     </svg>
-    <form asp-action="Buscar" method="get" class="d-flex gap-2">
-        <input type="number" name="idReservacion" class="form-control" placeholder="N° de reservación" required />
+    <form id="formBuscarReserva" class="d-flex gap-2">
+        <input type="number" id="idReservacionBuscar" name="idReservacion" class="form-control" placeholder="N° de reservación" required />
         <button type="submit" class="btn btn-outline-light text-nowrap">Buscar reserva</button>
     </form>
 </div>
@@ -54,3 +54,42 @@
         </tbody>
     </table>
 </div>
+
+<div class="modal fade" id="modalDetalleReserva" tabindex="-1" aria-labelledby="modalDetalleReservaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="modalDetalleReservaLabel">Detalles de reservación</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body" id="contenidoDetalleReserva">
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function () {
+            $("#formBuscarReserva").on("submit", function (evento) {
+                evento.preventDefault();
+
+                var idReservacion = $("#idReservacionBuscar").val();
+
+                $.ajax({
+                    url: "@Url.Action("BuscarParcial", "Reservas")",
+                    method: "GET",
+                    data: { idReservacion: idReservacion },
+                    success: function (html) {
+                        $("#contenidoDetalleReserva").html(html);
+                        var modal = new bootstrap.Modal($("#modalDetalleReserva")[0]);
+                        modal.show();
+                    },
+                    error: function () {
+                        window.location.href = "@Url.Action("Buscar", "Reservas")" + "?idReservacion=" + idReservacion;
+                    }
+                });
+            });
+        });
+    </script>
+}

@@ -1,11 +1,13 @@
 ﻿using HotelLosPatitos.Data;
 using HotelLosPatitos.Models;
 using HotelLosPatitos.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HotelLosPatitos.Controllers
 {
+    [Authorize(Roles = Roles.Cliente)]
     public class ReservasController : Controller
     {
         private readonly HotelLosPatitosContext _context;
@@ -40,19 +42,44 @@ namespace HotelLosPatitos.Controllers
         [HttpGet]
         public async Task<IActionResult> Buscar(int idReservacion)
         {
+            var detalle = await ObtenerDetalleReservaAsync(idReservacion);
+
+            if (detalle is null)
+            {
+                TempData["ErrorMessage"] = "Estimado usuario, no se ha encontrado la reserva, favor realice una.";
+                return RedirectToAction(nameof(Index));
+            }
+
+            return View(detalle);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> BuscarParcial(int idReservacion)
+        {
+            var detalle = await ObtenerDetalleReservaAsync(idReservacion);
+
+            if (detalle is null)
+            {
+                return NotFound();
+            }
+
+            return PartialView("_DetalleReservaPartial", detalle);
+        }
+
+        private async Task<DetalleReservaViewModel?> ObtenerDetalleReservaAsync(int idReservacion)
+        {
             var reservacion = await _context.Reservaciones
                 .FirstOrDefaultAsync(r => r.Id == idReservacion);
 
             if (reservacion is null)
             {
-                TempData["ErrorMessage"] = "Estimado usuario, no se ha encontrado la reservación, favor realice una.";
-                return RedirectToAction(nameof(Index));
+                return null;
             }
 
             var habitacion = await _context.Habitaciones
                 .FirstOrDefaultAsync(h => h.Id == reservacion.IdHabitacion);
 
-            var detalle = new DetalleReservaViewModel
+            return new DetalleReservaViewModel
             {
                 Id = reservacion.Id,
                 NombreDeLaPersona = reservacion.NombreDeLaPersona,
@@ -69,8 +96,6 @@ namespace HotelLosPatitos.Controllers
                 FechaFinReserva = reservacion.FechaFinReserva,
                 FechaDeRegistro = reservacion.FechaDeRegistro
             };
-
-            return View(detalle);
         }
 
         public async Task<IActionResult> Reservar(int id)
