@@ -1,0 +1,49 @@
+@model HotelLosPatitos.ViewModels.RegistroViewModel
+@using HotelLosPatitos.Models
+@{
+    ViewData["Title"] = "Registrarse";
+}
+
+<h1 class="h3 mb-3">Registrarse</h1>
+
+<div class="table-card p-4" style="max-width: 480px;">
+    <form asp-action="Registrar" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="Correo" class="form-label"></label>
+            <input asp-for="Correo" class="form-control" autocomplete="username" />
+            <span asp-validation-for="Correo" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Contrasena" class="form-label"></label>
+            <input asp-for="Contrasena" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="Contrasena" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="ConfirmarContrasena" class="form-label"></label>
+            <input asp-for="ConfirmarContrasena" class="form-control" autocomplete="new-password" />
+            <span asp-validation-for="ConfirmarContrasena" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Rol" class="form-label"></label>
+            <select asp-for="Rol" class="form-select">
+                <option value="">Seleccione un rol...</option>
+                <option value="@Roles.Administrador">Administrador</option>
+                <option value="@Roles.Cliente">Cliente</option>
+            </select>
+            <span asp-validation-for="Rol" class="text-danger"></span>
+        </div>
+
+        <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">Registrarse</button>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

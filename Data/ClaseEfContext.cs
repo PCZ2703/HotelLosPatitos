@@ -1,9 +1,11 @@
 ﻿using HotelLosPatitos.Models;
+using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace HotelLosPatitos.Data
 {
-    public partial class HotelLosPatitosContext : DbContext
+    public partial class HotelLosPatitosContext : IdentityDbContext<ApplicationUser>
     {
         public HotelLosPatitosContext(DbContextOptions<HotelLosPatitosContext> options)
             : base(options)
@@ -15,6 +17,62 @@ namespace HotelLosPatitos.Data
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            base.OnModelCreating(modelBuilder);
+
+            modelBuilder.Entity<ApplicationUser>(entity =>
+            {
+                entity.ToTable("AspNetUsers");
+                entity.Property(u => u.Id).HasMaxLength(128);
+                entity.Property(u => u.UserName).HasMaxLength(256).IsRequired();
+                entity.Property(u => u.NormalizedUserName).HasMaxLength(256);
+                entity.Property(u => u.Email).HasMaxLength(256);
+                entity.Property(u => u.NormalizedEmail).HasMaxLength(256);
+                entity.Property(u => u.LockoutEnd)
+                    .HasColumnName("LockoutEndDateUtc")
+                    .HasConversion(
+                        valorDominio => valorDominio.HasValue ? valorDominio.Value.UtcDateTime : (DateTime?)null,
+                        valorColumna => valorColumna.HasValue ? new DateTimeOffset(DateTime.SpecifyKind(valorColumna.Value, DateTimeKind.Utc)) : (DateTimeOffset?)null);
+            });
+
+            modelBuilder.Entity<IdentityRole>(entity =>
+            {
+                entity.ToTable("AspNetRoles");
+                entity.Property(r => r.Id).HasMaxLength(128);
+                entity.Property(r => r.Name).HasMaxLength(256).IsRequired();
+                entity.Property(r => r.NormalizedName).HasMaxLength(256);
+            });
+
+            modelBuilder.Entity<IdentityUserRole<string>>(entity =>
+            {
+                entity.ToTable("AspNetUserRoles");
+                entity.Property(ur => ur.UserId).HasMaxLength(128);
+                entity.Property(ur => ur.RoleId).HasMaxLength(128);
+            });
+
+            modelBuilder.Entity<IdentityUserClaim<string>>(entity =>
+            {
+                entity.ToTable("AspNetUserClaims");
+                entity.Property(uc => uc.UserId).HasMaxLength(128);
+            });
+
+            modelBuilder.Entity<IdentityUserLogin<string>>(entity =>
+            {
+                entity.ToTable("AspNetUserLogins");
+                entity.HasKey(ul => new { ul.LoginProvider, ul.ProviderKey, ul.UserId });
+                entity.Property(ul => ul.LoginProvider).HasMaxLength(128);
+                entity.Property(ul => ul.ProviderKey).HasMaxLength(128);
+                entity.Property(ul => ul.UserId).HasMaxLength(128);
+                entity.Ignore(ul => ul.ProviderDisplayName);
+            });
+
+            modelBuilder.Ignore<IdentityUserToken<string>>();
+
+            modelBuilder.Entity<IdentityRoleClaim<string>>(entity =>
+            {
+                entity.ToTable("AspNetRoleClaims");
+                entity.Property(rc => rc.RoleId).HasMaxLength(128);
+            });
+
             modelBuilder.Entity<Habitacion>(entity =>
             {
                 entity.ToTable("HABITACIONES");

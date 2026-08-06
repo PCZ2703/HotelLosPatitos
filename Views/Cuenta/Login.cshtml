@@ -1,0 +1,59 @@
+@model HotelLosPatitos.ViewModels.LoginViewModel
+@{
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<div class="auth-panel">
+    <div class="auth-illustration-side">
+        <svg viewBox="0 0 220 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ilustración de estanque con patito" class="auth-illustration">
+            <ellipse cx="110" cy="130" rx="100" ry="18" fill="rgba(242,193,78,0.18)" />
+            <path d="M10,120 Q55,108 110,120 T210,120" stroke="rgba(251,246,238,0.35)" stroke-width="3" fill="none" />
+            <path d="M10,135 Q55,123 110,135 T210,135" stroke="rgba(251,246,238,0.2)" stroke-width="3" fill="none" />
+            <g transform="translate(120,55)">
+                <ellipse cx="0" cy="48" rx="26" ry="20" fill="#FBF6EE" />
+                <circle cx="14" cy="18" r="16" fill="#FBF6EE" />
+                <circle cx="22" cy="13" r="3" fill="#1F3B36" />
+                <path d="M30,16 L42,19 L30,22 Z" fill="#C99A4A" />
+            </g>
+        </svg>
+        <h1 class="h3 mb-2">Hotel <span>Los Patitos</span></h1>
+        <p class="mb-0">Bienvenido de nuevo. Inicie sesión para administrar habitaciones o realizar una reserva.</p>
+    </div>
+
+    <div class="auth-form-side">
+        <h2 class="h4 mb-1">Iniciar sesión</h2>
+        <p class="text-muted mb-4">Ingrese sus credenciales para continuar.</p>
+
+        <form asp-action="Login" asp-route-returnUrl="@ViewData["ReturnUrl"]" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="Correo" class="form-label"></label>
+                <input asp-for="Correo" class="form-control" autocomplete="username" />
+                <span asp-validation-for="Correo" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="Contrasena" class="form-label"></label>
+                <input asp-for="Contrasena" class="form-control" autocomplete="current-password" />
+                <span asp-validation-for="Contrasena" class="text-danger"></span>
+            </div>
+
+            <div class="mb-4 form-check">
+                <input asp-for="Recordarme" class="form-check-input" />
+                <label asp-for="Recordarme" class="form-check-label"></label>
+            </div>
+
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-primary flex-grow-1">Ingresar</button>
+            </div>
+            <p class="text-center text-muted mt-4 mb-0">
+                ¿No tiene una cuenta? <a asp-action="Registrar">Regístrese aquí</a>
+            </p>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,10 +1,13 @@
 ﻿using HotelLosPatitos.Data;
+using HotelLosPatitos.Models;
 using HotelLosPatitos.ViewModels;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace HotelLosPatitos.Controllers
 {
+    [Authorize(Roles = Roles.Administrador)]
     public class ReservasAdministrativasController : Controller
     {
         private readonly HotelLosPatitosContext _context;
